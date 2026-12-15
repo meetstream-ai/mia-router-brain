@@ -1,0 +1,34 @@
+turn_timeout_ms = 8000
+fast_timeout_ms = 3200
+strong_timeout_ms = 6500
+max_words = 45
+max_tool_rounds = 2
+max_calls_per_round = 4
+escalate_on_insufficient_context = true
+fallback = "I couldn't finish that in time. Could we take it one step at a time?"
+clarification = "I don't have enough meeting context yet. Could you tell me which item you mean?"
+complexity_patterns = ['\b(compare|trade[- ]offs?|step by step|recommend|prioriti[sz]e|dependencies|contingenc\w+)\b']
+context_patterns = []
+
+[tool_patterns]
+lookup_project = ['\b((?:roll[- ]?out|project) regist(?:ry|er))\b']
+
+# Edit provider and name independently in the two model sections.
+# Providers: openai, gemini, anthropic, deepseek, hermes, compatible.
+# Store credentials in .env. api_key_env names an environment variable.
+# Custom API servers require base_url and api_key_env.
+[fast]
+provider = "openai"
+name = "gpt-4.1-mini"
+input_usd_per_million = 0.4
+output_usd_per_million = 1.6
+max_completion_tokens = 220
+
+[strong]
+provider = "openai"
+name = "gpt-5.4-mini"
+input_usd_per_million = 0.75
+output_usd_per_million = 4.5
+# GPT-5.4 requires reasoning_effort = "none" for tools in Chat Completions.
+reasoning_effort = "none"
+max_completion_tokens = 400
